@@ -13,8 +13,12 @@ Test your football knowledge: who wore the number, what number did a player wear
   - **Daily Challenge**: a new quiz every day, worth +50 XP
 - **Five difficulty levels**: Rookie, Normal, Hard, Ultra and Legendary (shorter timers and trickier squads as you go up)
 - **Question types**: "Who wore number X?", "What number did this player wear?" and football trivia
+- **Hints**: a Hint button rules out one wrong answer
 - **Scoring**: points, time bonuses, combo and streak bonuses, XP and levels
-- **Profile, Leaderboard and Achievements** tabs
+- **Local leaderboard** (all time, weekly, monthly, daily), **6 achievements** and a profile with career stats
+- **Pass-the-device play**: add local players and compare scores with friends
+- **Settings**: sound effects, background music, vibration, reduce motion, and dark / light / auto theme
+- **Keyboard controls**: `A` `B` `C` or `1` `2` `3` to answer, `H` for a hint, `P` or `Esc` to pause
 - **Works offline**: no accounts, no network requests, no tracking
 
 ## Play
@@ -43,7 +47,12 @@ The original Expo source project is not included here. If you want to change the
 | Fonts (TTF) | 7 |
 | Sound effects (MP3) | 6 |
 
-Player progress is stored in your browser's local storage on your own device.
+Player progress, scores and settings are stored in your browser's local storage on your own device.
+
+### Build notes
+
+- The original Settings screen also lists **Install app**, **Download Android APK**, **Save to SD card** and **Download HTML**. Those need password-protected files from the original host, so they cannot work on a plain GitHub Pages site. They are hidden in this build by replacing `/^https?:$/.test(window.location.protocol)&&(0,p.jsx)(u.Downloads,{})` with `null` in `index.html`.
+- The only other changes to the export are in `<head>`: the `httpEquiv` attribute is now the valid `http-equiv`, and a favicon and Open Graph title/description were added.
 
 ## Credits and third-party software
 
